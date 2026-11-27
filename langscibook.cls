@@ -138,6 +138,9 @@
 \newcommand{\includechapterfooterlogo}{~}
 \newcommand{\lsLicenseInformation}[1]{~}
 
+
+\newcommand{\ltinus}{Libertinus}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %     Conditionals
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -150,6 +153,7 @@
 \newbool{babelshorthands}
 \newbool{multiauthors}
 \newbool{showindex}
+\newbool{langscitinus}
 \newbool{minimal}
 \newbool{collection}
 \newbool{collectiontoclong}
@@ -198,6 +202,7 @@
 	\AtBeginDocument{\renewcommand{\lsISBNdigital}{000-0-000000-00-0}}
 	}
 \DeclareVoidOption{nobabel}{\boolfalse{babel}}
+\DeclareVoidOption{langscitinus}{\booltrue{langscitinus}}
 \DeclareVoidOption{babelshorthands}{\booltrue{babelshorthands}}
 \DeclareVoidOption{multiauthors}{\booltrue{multiauthors}}
 \DeclareVoidOption{showindex}{\booltrue{showindex}}
@@ -822,6 +827,9 @@
 %    Fonts
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\ifbool{langscitinus}{
+  \renewcommand{\ltinus}{Langscitinus}
+}{}
 %% Typesetting of mathematical formulas
 \usepackage{amssymb} % has to be loaded before other stuff
 \usepackage{amsmath} % has to be loaded before mathspec/unicode-math
@@ -876,23 +884,23 @@
     \setmathfont[range={bfcal},StylisticSet=1]{XITSMath-Bold.otf}
 
     \ifbool{oldstylenumbers}{
-    \defaultfontfeatures[LibertinusSerif-Semibold.otf,LibertinusSerif-Italic.otf,LibertinusSerif-SemiboldItalic.otf,LibertinusSerif-Regular.otf]{SmallCapsFeatures={Numbers=OldStyle}}
+    \defaultfontfeatures[\ltinus Serif-Semibold.otf,\ltinus Serif-Italic.otf,\ltinus Serif-SemiboldItalic.otf,\ltinus Serif-Regular.otf]{SmallCapsFeatures={Numbers=OldStyle}}
     }{}
     \setmainfont
       [
         Ligatures={TeX,Common},
         PunctuationSpace=0,
         Numbers={Proportional},
-        BoldFont = LibertinusSerif-Semibold.otf,
-        ItalicFont = LibertinusSerif-Italic.otf,
-        BoldItalicFont = LibertinusSerif-SemiboldItalic.otf,
-        BoldSlantedFont = LibertinusSerif-Semibold.otf,
-        SlantedFont    = LibertinusSerif-Regular.otf,
+        BoldFont = \ltinus Serif-Semibold.otf,
+        ItalicFont = \ltinus Serif-Italic.otf,
+        BoldItalicFont = \ltinus Serif-SemiboldItalic.otf,
+        BoldSlantedFont = \ltinus Serif-Semibold.otf,
+        SlantedFont    = \ltinus Serif-Regular.otf,
         SlantedFeatures = {FakeSlant=0.25},
         BoldSlantedFeatures = {FakeSlant=0.25},
         SmallCapsFeatures = {FakeSlant=0},
       ]
-      {LibertinusSerif-Regular.otf}
+      {\ltinus Serif-Regular.otf}
 
     % Improve the appearance of numbers in tables and the TOC 
     % In those places, they should come out monospaced, unlike in main text.
@@ -1420,7 +1428,7 @@ Proofreading:
 Open reviewing:
 \@openreviewer \\
 \fi
-Fonts: Libertinus, Arimo, DejaVu Sans Mono\lsAdditionalFontsImprint\\
+Fonts: {\ltinus}, Arimo, DejaVu Sans Mono\lsAdditionalFontsImprint\\
 Typesetting software: \XeLaTeX
 
 \bigskip
